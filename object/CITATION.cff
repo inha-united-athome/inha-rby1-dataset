@@ -4,7 +4,7 @@ title: "INHA-RBY1 Object Taxonomy for RoboCup@Home Service Robots"
 type: dataset
 authors:
   - name: "Inha-United"
-    website: "https://inha-united.github.io/Home2026/"
+    website: "https://inha-united-athome.github.io/Home/"
 repository-code: "https://github.com/inha-united-athome/inha-rby1-dataset"
 url: "https://inha-united-athome.github.io/inha-rby1-dataset/"
 license: CC-BY-4.0

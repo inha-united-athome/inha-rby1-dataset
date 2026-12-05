@@ -2,7 +2,7 @@
   <img src="https://github.com/inha-united-athome/.github/raw/main/profile/inha_logo.png" width="110" /><br/>
   <h1>📁 inha-rby1-dataset</h1>
   <span><b>Inha-United real-world RB-Y1 humanoid demonstration dataset for diverse manipulation tasks.</span><br/><br/>
-  <a href="https://inha-united.github.io/Home2026/">
+  <a href="https://inha-united-athome.github.io/Home/">
     <img src="https://img.shields.io/badge/Website-INHA--UNITED-black.svg" alt="Website">
   </a>
   <a href="https://www.youtube.com/@Inha-United_Home">
@@ -10,9 +10,6 @@
   </a>
   <a href="https://inha-united-athome.github.io/inha-rby1-dataset/">
     <img src="https://img.shields.io/badge/Docs-v0.1-blue.svg" alt="Documentation">
-  </a>
-  <a href="https://huggingface.co/inha-united-athome">
-    <img src="https://img.shields.io/badge/🤗-HuggingFace-yellow.svg" alt="Hugging Face">
   </a>
 </div>
 
@@ -43,8 +40,31 @@ The **INHA-RBY1 Dataset** is a real-world humanoid manipulation dataset collecte
             └── meta/               # Metadata   
 ```
 
+## What's in This Repository
+| Folder | Contents |
+| --- | --- |
+| `object/` | Household object taxonomy for RoboCup@Home (objects from the 2023–2025 competitions, rulebook-required objects, YCB IDs, mappings to 14 public datasets) |
+| `navigation/` | ROS 2 topic layout of the RB-Y1 navigation recordings (head RGB-D, 2D/3D LiDAR, IMU, TF, Nav2 costmaps and plans) |
+| `docs/` | Source of the documentation page (MkDocs) |
+| `assets/` | Example episodes shown above |
+
+## Usage
+Load the object taxonomy, e.g. to build the label list for a detector:
+
+```python
+import yaml
+
+with open("object/taxonomy.yaml", encoding="utf-8") as f:
+    taxonomy = yaml.safe_load(f)
+
+drinks = [o["name"] for o in taxonomy["objects"] if o["category"] == "drinks"]
+print(len(taxonomy["objects"]), "objects;", "drinks:", drinks)
+```
+
+Each file in `object/categories/` lists the objects that appeared in that category at RoboCup@Home 2023–2025.
+
 ## Documentation
-For more details on the data collection process, dataset structure, download links, and usage examples, please visit our documentation page.
+For more details on the data collection process and the dataset structure, please visit our documentation page.
 
 <p align="center">
   <a href="https://inha-united-athome.github.io/inha-rby1-dataset/">
@@ -53,4 +73,5 @@ For more details on the data collection process, dataset structure, download lin
 </p>
 
 ## License
-Copyright &copy; 2026 Inha-United
+Copyright &copy; 2026 Inha-United. Released under [CC BY 4.0](LICENSE).
+Public datasets referenced in `object/sources/` keep their own licenses.
